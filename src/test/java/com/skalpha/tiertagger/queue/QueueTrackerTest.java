@@ -15,12 +15,12 @@ class QueueTrackerTest {
     }
 
     @Test void firstSnapshotAndRepeatedEventsAreSilent() {
-        IIIIII tracker = new IIIIII();
+        QueueTracker tracker = new QueueTracker();
         assertTrue(tracker.accept(feed(true, A, NOW), NOW).isEmpty());
         assertTrue(tracker.accept(feed(true, A, NOW.plusSeconds(5)), NOW.plusSeconds(5)).isEmpty());
     }
     @Test void closeReopenAlertsOnceWithNewIdentity() {
-        IIIIII tracker = new IIIIII();
+        QueueTracker tracker = new QueueTracker();
         tracker.accept(feed(false, null, NOW), NOW);
         assertEquals(1, tracker.accept(feed(true, A, NOW.plusSeconds(1)), NOW.plusSeconds(1)).size());
         assertTrue(tracker.accept(feed(true, A, NOW.plusSeconds(2)), NOW.plusSeconds(2)).isEmpty());
@@ -29,14 +29,14 @@ class QueueTrackerTest {
         assertTrue(tracker.accept(feed(true, A, NOW.plusSeconds(5)), NOW.plusSeconds(5)).isEmpty());
     }
     @Test void staleOutOfOrderAndFutureResponsesCannotTriggerAlerts() {
-        IIIIII tracker = new IIIIII();
+        QueueTracker tracker = new QueueTracker();
         tracker.accept(feed(false, null, NOW), NOW);
         assertTrue(tracker.accept(feed(true, A, NOW.minusSeconds(1)), NOW).isEmpty());
         assertTrue(tracker.accept(feed(true, A, NOW.plusSeconds(121)), NOW).isEmpty());
         assertTrue(tracker.accept(feed(true, A, NOW), NOW.plusSeconds(121)).isEmpty());
     }
     @Test void legacyOpenWithoutAnEventIsSilent() {
-        IIIIII tracker = new IIIIII();
+        QueueTracker tracker = new QueueTracker();
         tracker.accept(feed(false, null, NOW), NOW);
         assertTrue(tracker.accept(feed(true, null, NOW.plusSeconds(1)), NOW.plusSeconds(1)).isEmpty());
     }

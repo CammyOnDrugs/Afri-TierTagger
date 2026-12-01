@@ -31,22 +31,20 @@ public record PlayerInfo(
    int points,
    int overall,
    List<PlayerInfo.Badge> badges,
-   boolean combatMaster,
-   String portrait
+   boolean combatMaster
 ) {
-   public PlayerInfo(String uuid,String name,Map<String,Ranking> rankings,String region,int points,int overall,List<Badge> badges,boolean combatMaster){this(uuid,name,rankings,region,points,overall,badges,combatMaster,meowmeow.FALLBACK);}
    private static final SecureRandom RANDOM = new SecureRandom();
 
    public static CompletableFuture<List<PlayerInfo>> fetchAll(HttpClient client, String baseUrl) {
       String url = "https://afritiers.co.za/api/players";
       HttpRequest request = HttpRequest.newBuilder(URI.create(url))
          .timeout(java.time.Duration.ofSeconds(15))
-         .header("User-Agent", "Afri-TiersTagger/2.8.0")
+         .header("User-Agent", "Afri-TiersTagger/2.7.1")
          .header("Cache-Control", "no-cache, no-store, must-revalidate")
          .header("Pragma", "no-cache")
          .GET()
          .build();
-      return client.sendAsync(request, com.skalpha.tiertagger.net.网络.limitedUtf8(8_000_000)).thenApply(response -> {
+      return client.sendAsync(request, com.skalpha.tiertagger.net.PublicHttp.limitedUtf8(8_000_000)).thenApply(response -> {
          if (response.statusCode() >= 200 && response.statusCode() < 300) {
             return response.body();
          } else {
@@ -79,8 +77,8 @@ public record PlayerInfo(
       for (int index = 0; index < players.size(); index++) {
          PlayerInfo player = players.get(index);
          int position = positions.getOrDefault(player, 0);
-         player.rankings().replaceAll((mode, previous) -> new Ranking(previous.tierName(), previous.tier(), previous.retired(), previous.points(), position,previous.peakTier()));
-         players.set(index, new PlayerInfo(player.uuid(), player.name(), player.rankings(), player.region(), player.points(), position, player.badges(), player.combatMaster(),player.portrait()));
+         player.rankings().replaceAll((mode, previous) -> new Ranking(previous.tierName(), previous.tier(), previous.retired(), previous.points(), position));
+         players.set(index, new PlayerInfo(player.uuid(), player.name(), player.rankings(), player.region(), player.points(), position, player.badges(), player.combatMaster()));
       }
    }
 
@@ -99,12 +97,12 @@ public record PlayerInfo(
             boolean retired = getBoolean(tierObj, "retired", false);
             if (mode != null && !mode.isBlank() && !"debuff".equalsIgnoreCase(mode)) {
                GameMode canonical = GameMode.byId(mode);
-               rankings.put(canonical.id(), new PlayerInfo.Ranking(level, level, retired, getInt(tierObj, "points", 0),0,validPeak(getString(tierObj,"peakTier"))));
+               rankings.put(canonical.id(), new PlayerInfo.Ranking(level, level, retired, getInt(tierObj, "points", 0)));
             }
          }
       }
 
-      return new PlayerInfo(uuid, name, rankings, region, totalPoints, 0, Collections.emptyList(), false,meowmeow.forPlayer(obj));
+      return new PlayerInfo(uuid, name, rankings, region, totalPoints, 0, Collections.emptyList(), false);
    }
 
    public static Optional<PlayerInfo.NamedRanking> getHighestRanking(Map<String, PlayerInfo.Ranking> rankings) {
@@ -241,9 +239,7 @@ public record PlayerInfo(
       }
    }
 
-   private static String validPeak(String value){return value!=null&&value.matches("[HL]T[1-5]")?value:null;}
-   public record Ranking(String tierName, String tier, boolean retired, int points, int position,String peakTier) {
-      public Ranking(String tierName,String tier,boolean retired,int points,int position){this(tierName,tier,retired,points,position,null);}
+   public record Ranking(String tierName, String tier, boolean retired, int points, int position) {
       public Ranking(String tierName, String tier, boolean retired, int points) { this(tierName, tier, retired, points, 0); }
       public PlayerInfo.NamedRanking asNamed(@Nullable GameMode mode) {
          return new PlayerInfo.NamedRanking(mode, this);

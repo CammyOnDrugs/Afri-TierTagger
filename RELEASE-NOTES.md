@@ -1,17 +1,28 @@
-# Afri-TiersTagger 2.8.6
+# Afri-TiersTagger 2.7.1
 
-Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3. Install only the matching JAR.
+Fabric client mod for Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3. Install only the JAR matching your exact Minecraft version.
 
-- Four icon styles across 18 modes, with all 72 icons rebuilt and centred at 256px.
-- Queue menu and linked-account status; RocketMace and HoleFight kit identification.
-- Peak/main/subtier switches, colour controls and animated menus.
-- Separate Name Tags and Tab List switches; no hologram tagging.
-- Own tier in F5 enabled by default. Ranking-number switch also hides podium trophies.
-- Minecraft style locks Liquid Glass off. Search Players/profile screens use solid backgrounds.
-- Settings reordered, Search Players last; modern/legacy menu navigation and official download links.
-- Modrinth/GitHub updater verifies checksums, waits for Minecraft to exit, and retains a backup.
-- Version 2.8.6 is not obfuscated.
+## Changes
 
-All six local Gradle builds passed; this publication also requires all six GitHub Actions matrix builds to pass. Changed 2.8.6 code has not been launched in a client during this handover. Earlier 2.8.5 runtime checks do not establish runtime validation for this release. Live authenticated queue/F5 checks and an actual client auto-update remain untested.
+- `/join-queue ` Tab completion suggests currently open queues and filters as you type.
+- DiaVanilla has its own supplied blue and white icon.
+- Rankings use the overall All Modes position across gamemodes. #1 is gold, #2 silver, #3 bronze and later positions gray.
+- Rank numbers, trophy icons and podium colors have independent client settings. Profile-search gamemode rows show tiers without repeated ranking numbers.
+- Queue-open alerts use the repaired public feed. Already-open queues appear in completion; old opening alerts are not replayed when joining a world.
+- Existing linked Minecraft accounts join with their linked Discord queue identity on supported servers, without a new Discord sign-in.
+- Kit identification uses observed equipment and your synchronized inventory, with the configured fallback when evidence is incomplete.
 
-This is a client-mod release. It contains no bot credentials, staff handbook or private server configuration.
+## Installation
+
+| Minecraft | Java | Dependencies |
+| --- | --- | --- |
+| 1.21.11 | 21 | Fabric Loader 0.18.4+, matching Fabric API, Ukulib 1.10.2 |
+| 26.1, 26.1.1, 26.1.2, 26.2, 26.3 | 25 | Fabric Loader 0.19.5+, Fabric API for your exact game version |
+
+The 26.x builds do not require Ukulib. Replace the old Afri-TiersTagger JAR, keep only one version in mods, then restart Minecraft. Open settings with `/afritiers-settings`.
+
+This release contains the client mod and its source. The source ZIP, changelog and SHA256SUMS are included alongside all six JARs and the combined download.
+
+All six versions passed 76 tests per version and actual Minecraft startup checks. The published JARs come from the successful six-client GitHub Actions build in run 40137934731. A real linked-player queue join was not manually tested in this release.
+
+See CHANGELOG.md for the client customization history. MPL-2.0 license and original attribution are preserved.

@@ -10,48 +10,7 @@ import java.util.Map.Entry;
 import net.uku3lig.ukulib.config.option.StringTranslatable;
 
 public class TierTaggerConfig implements Serializable {
-   public enum IconSet implements StringTranslatable {
-      AfriTiers, PvPTiers, PvPHQ, Minecraft;
-      public String getName(){return name();}
-      public String getTranslationKey(){return "tiertagger.icons."+name();}
-   }
-   private IconSet iconSet=IconSet.AfriTiers;
-   public IconSet getIconSet(){return iconSet==null?IconSet.AfriTiers:iconSet;}
-   public void setIconSet(IconSet value){iconSet=value;GameMode.iconStyle=getIconSet().ordinal();com.skalpha.tiertagger.TierTagger.invalidateTierComponentCache();}
    private boolean enabled = true;
-   private boolean showPeakTiers=true, showMainTiers=true, showSubTiers=true, ownTierF5=true, nameTags=true, liquidGlass=true;
-   private int menuColor=0xF08A1D;
-   public boolean isShowPeakTiers(){return showPeakTiers;}
-   public void setShowPeakTiers(boolean value){showPeakTiers=value;}
-   public boolean isShowMainTiers(){return showMainTiers;}
-   public void setShowMainTiers(boolean value){showMainTiers=value;}
-   public boolean isShowSubTiers(){return showSubTiers;}
-   public void setShowSubTiers(boolean value){showSubTiers=value;}
-   public boolean isShowOwnTier(){return ownTierF5;}
-   public void setShowOwnTier(boolean value){ownTierF5=value;}
-   public boolean isNameTags(){return nameTags;}
-   public void setNameTags(boolean value){nameTags=value;}
-   public boolean isLiquidGlass(){return liquidGlass&&getIconSet()!=IconSet.Minecraft;}
-   public void setLiquidGlass(boolean value){liquidGlass=value;}
-   public int getMenuColor(){return menuColor&0xFFFFFF;}
-   public void setMenuColor(int value){menuColor=value&0xFFFFFF;}
-   public boolean allowsMode(String id){return java.util.Set.of("sword","axe","vanilla","uhc","diapot","nethpot","smp","mace","spear").contains(id)?showMainTiers:showSubTiers;}
-
-   private boolean darkTheme = true;
-   private boolean legacyMenu;
-   public boolean isLegacyMenu(){return legacyMenu;}
-   public void setLegacyMenu(boolean value){legacyMenu=value;}
-   private double menuScale=1.0;
-   private double menuOpacity=1.0;
-   private boolean menuAnimations=true;
-   public double getMenuScale(){return Math.max(0.8,Math.min(1.5,menuScale));}
-   public void setMenuScale(double value){menuScale=Math.max(0.8,Math.min(1.5,value));}
-   public double getMenuOpacity(){return Math.max(0.4,Math.min(1.0,menuOpacity));}
-   public void setMenuOpacity(double value){menuOpacity=Math.max(0.4,Math.min(1.0,value));}
-   public boolean isMenuAnimations(){return menuAnimations;}
-   public void setMenuAnimations(boolean value){menuAnimations=value;}
-   public boolean isDarkTheme(){return darkTheme;}
-   public void setDarkTheme(boolean value){darkTheme=value;}
    private String gameMode = "overall";
    private boolean showRetired = true;
    private TierTaggerConfig.HighestMode highestMode = TierTaggerConfig.HighestMode.NOT_FOUND;
@@ -61,8 +20,8 @@ public class TierTaggerConfig implements Serializable {
    private boolean podiumColors = true;
    public boolean isRankNumbers() { return rankNumbers; }
    public void setRankNumbers(boolean value) { rankNumbers = value; }
-   public boolean isRankTrophies() { return true; }
-   public void setRankTrophies(boolean value) { rankTrophies = true; }
+   public boolean isRankTrophies() { return rankTrophies; }
+   public void setRankTrophies(boolean value) { rankTrophies = value; }
    public boolean isPodiumColors() { return podiumColors; }
    public void setPodiumColors(boolean value) { podiumColors = value; }
    private boolean playerList = true;
@@ -71,10 +30,10 @@ public class TierTaggerConfig implements Serializable {
    public int tierlistPage = 0;
    private LinkedTreeMap<String, Integer> tierColors = defaultColors();
    private boolean kitIdentifier = false;
-   private boolean waitlistAlerts = false;
-   private boolean waitlistSound = false;
-   private boolean ticketAlerts = false;
-   private boolean ticketSound = false;
+   private boolean waitlistAlerts = true;
+   private boolean waitlistSound = true;
+   private boolean ticketAlerts = true;
+   private boolean ticketSound = true;
    private AlertLocation waitlistLocation = AlertLocation.TITLE;
    private AlertLocation ticketLocation = AlertLocation.TITLE;
 
@@ -209,7 +168,7 @@ public class TierTaggerConfig implements Serializable {
    }
 
    public boolean isShowIcons() {
-      return true;
+      return this.showIcons;
    }
 
    public boolean isPlayerList() {
@@ -255,7 +214,7 @@ public class TierTaggerConfig implements Serializable {
    }
 
    public void setShowIcons(boolean var1) {
-      this.showIcons = true;
+      this.showIcons = var1;
    }
 
    public void setPlayerList(boolean var1) {

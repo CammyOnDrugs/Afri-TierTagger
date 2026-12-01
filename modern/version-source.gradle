@@ -21,7 +21,6 @@ def prepare = tasks.register('prepareVersionSources') {
     ".player.displayClientMessage(Component.literal(\"Displayed gamemode: \").append(var1x.asStyled(false)), true)": ".player.sendOverlayMessage(Component.literal(\"Displayed gamemode: \").append(var1x.asStyled(false)))",
     "client.gui.getChat().addMessage(": "client.player.sendSystemMessage(",
     "GuiGraphics": "GuiGraphicsExtractor",
-    "void renderContents(": "void extractContents(",
     "void render(": "void extractRenderState(",
     "super.render(": "super.extractRenderState(",
     "this.textField.render(": "this.textField.extractRenderState(",
@@ -29,7 +28,6 @@ def prepare = tasks.register('prepareVersionSources') {
     "graphics.drawString(": "graphics.text("
 ]
         if (project.minecraft_version in ['26.2', '26.3']) replacements.putAll([
-    "Minecraft.getInstance().screen": "Minecraft.getInstance().gui.screen()",
     "Minecraft.getInstance().setScreen(": "Minecraft.getInstance().gui.setScreen(",
     "client.setScreen(": "client.gui.setScreen(",
     "var0.setScreen(": "var0.gui.setScreen(",
